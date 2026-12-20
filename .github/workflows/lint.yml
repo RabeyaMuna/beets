@@ -60,7 +60,7 @@ jobs:
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
     - name: Pin Poetry packaging compatibility
-      run: pipx inject poetry packaging==25.0
+      run: pipx inject --force poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
@@ -81,7 +81,7 @@ jobs:
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
     - name: Pin Poetry packaging compatibility
-      run: pipx inject poetry packaging==25.0
+      run: pipx inject --force poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
@@ -105,7 +105,7 @@ jobs:
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
     - name: Pin Poetry packaging compatibility
-      run: pipx inject poetry packaging==25.0
+      run: pipx inject --force poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
@@ -129,7 +129,7 @@ jobs:
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
     - name: Pin Poetry packaging compatibility
-      run: pipx inject poetry packaging==25.0
+      run: pipx inject --force poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
@@ -146,3 +146,4 @@ jobs:
       run: poe lint-docs
     - name: Build docs
       run: poe docs -e 'SPHINXOPTS=--fail-on-warning --keep-going'
+      
