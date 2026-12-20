@@ -24,14 +24,12 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 0
-
     - name: Get changed docs files
       id: changed-doc-files
       uses: tj-actions/changed-files@v46
       with:
         files: |
           docs/**
-
     - name: Get changed python files
       id: raw-changed-python-files
       uses: tj-actions/changed-files@v46
@@ -57,20 +55,18 @@ jobs:
     needs: changed-files
     steps:
     - uses: actions/checkout@v4
-
     - name: Install Python tools
       uses: BrandonLWhite/pipx-install-action@v1.0.3
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
-
+    - name: Pin Poetry packaging compatibility
+      run: pipx inject poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
         cache: poetry
-
     - name: Install dependencies
       run: poetry install --only=lint
-
     - name: Check code formatting
       run: poe check-format
 
@@ -80,20 +76,18 @@ jobs:
     needs: changed-files
     steps:
     - uses: actions/checkout@v4
-
     - name: Install Python tools
       uses: BrandonLWhite/pipx-install-action@v1.0.3
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
-
+    - name: Pin Poetry packaging compatibility
+      run: pipx inject poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
         cache: poetry
-
     - name: Install dependencies
       run: poetry install --only=lint
-
     - name: Lint code
       shell: bash
       run: |
@@ -106,20 +100,18 @@ jobs:
     needs: changed-files
     steps:
     - uses: actions/checkout@v4
-
     - name: Install Python tools
       uses: BrandonLWhite/pipx-install-action@v1.0.3
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
-
+    - name: Pin Poetry packaging compatibility
+      run: pipx inject poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
         cache: poetry
-
     - name: Install dependencies
       run: poetry install --only=typing
-
     - name: Type check code
       uses: liskin/gh-problem-matcher-wrap@v3
       with:
@@ -132,30 +124,25 @@ jobs:
     needs: changed-files
     steps:
     - uses: actions/checkout@v4
-
     - name: Install Python tools
       uses: BrandonLWhite/pipx-install-action@v1.0.3
       env:
         PIPX_DEFAULT_PYTHON: /usr/bin/python3.12
-
+    - name: Pin Poetry packaging compatibility
+      run: pipx inject poetry packaging==25.0
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ env.PYTHON_VERSION }}
         cache: poetry
-
     - name: Install dependencies
       run: poetry install --extras=docs
-
     - name: Add Sphinx problem matchers
       run: |
         echo "::add-matcher::.github/problem-matchers/sphinx-build.json"
         echo "::add-matcher::.github/problem-matchers/sphinx-lint.json"
-
     - name: Check docs formatting
       run: poe format-docs --check
-
     - name: Lint docs
       run: poe lint-docs
-
     - name: Build docs
       run: poe docs -e 'SPHINXOPTS=--fail-on-warning --keep-going'
